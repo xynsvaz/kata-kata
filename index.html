@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kata Kata – Belajar Inggris</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--tx:#1e1b4b;--mu:#6b7280;--pr:#4f46e5;--prt:#fff;--ok:#16a34a;--okb:#dcfce7;--er:#dc2626;--erb:#fee2e2;--bd:#e0e2f5;--chip:#eceeff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12112a;--card:#1d1b3a;--tx:#ece9ff;--mu:#a5a3c7;--pr:#818cf8;--prt:#12112a;--ok:#4ade80;--okb:#14351f;--er:#f87171;--erb:#3d1818;--bd:#33305c;--chip:#2a2750}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12112a;--card:#1d1b3a;--tx:#ece9ff;--mu:#a5a3c7;--pr:#818cf8;--prt:#12112a;--ok:#4ade80;--okb:#14351f;--er:#f87171;--erb:#3d1818;--bd:#33305c;--chip:#2a2750}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.app{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mu)}
+.daily{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.dtop select{font-size:14px;padding:4px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.bar{height:10px;border-radius:99px;background:var(--chip);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+.rm{font-size:13px;color:var(--mu)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;font-weight:600}
+.tabs button.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px}
+.badge{display:inline-block;background:var(--chip);color:var(--pr);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.lbl{color:var(--mu);font-size:13px;margin:14px 0 2px}
+.mean{font-size:26px;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere}
+.pat{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--mu);min-height:22px;margin-bottom:8px;overflow-wrap:anywhere;font-size:14px}
+textarea{width:100%;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font-family:inherit;resize:none}
+textarea:focus{outline:none;border-color:var(--pr)}
+.sub{color:var(--mu);font-size:17px;margin:-8px 0 14px;display:none;overflow-wrap:anywhere}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;display:none;overflow-wrap:anywhere}
+.fb.ok{display:block;background:var(--okb);color:var(--ok)}.fb.er{display:block;background:var(--erb);color:var(--er)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button,.btn{flex:1;min-width:90px;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;font-weight:600}
+.row .main{background:var(--pr);color:var(--prt);border-color:var(--pr);flex:2}
+.sh{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.imp{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:6px;font-size:14px}
+.imp code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:13px}
+.imp textarea{font-size:14px;min-height:110px}
+.msg{margin-top:8px;font-weight:600;color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1><span>🎮 Kata Kata</span><small id="cnt" style="font-size:12px;color:var(--mu);font-weight:500"></small></h1>
+  <div class="daily">
+    <div class="dtop"><span id="dtx"></span><span id="dst"></span><label style="font-weight:500;font-size:13px">Target <select id="goal"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="rm" id="rm"></div>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="sc">0</b><span>Skor</span></div>
+    <div class="st"><b id="sk">0</b><span>Beruntun</span></div>
+    <div class="st"><b id="bs">0</b><span>Terbaik</span></div>
+  </div>
+  <div class="tabs" id="dirs">
+    <button data-d="guess" class="on">Tebak dari arti</button>
+    <button data-d="copy">Ketik ulang</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-m="all" class="on">Semua</button>
+    <button data-m="w">Kata</button>
+    <button data-m="s">Kalimat</button>
+  </div>
+  <div class="card">
+    <span class="badge" id="bd"></span>
+    <p class="lbl" id="lb">Ketik dalam bahasa Inggris:</p>
+    <p class="mean" id="mn"></p>
+    <div class="sub" id="sb"></div>
+    <div class="pat" id="pt"></div>
+    <textarea id="in" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ketik jawabanmu di sini…"></textarea>
+    <div class="fb" id="fb"></div>
+    <div class="row">
+      <button id="hint">💡 Petunjuk</button>
+      <button id="say">🔊 Suara</button>
+      <button id="skip">Lewati</button>
+      <button class="main" id="go">Kirim</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>➕ Impor kosa kata</summary>
+    <div class="imp">
+      <p>Satu baris satu entri, dengan format:<br><code>inggris;indonesia;jenis</code></p>
+      <p>Pemisah boleh <code>;</code> atau <code>|</code> atau tab. Jenis boleh dikosongkan atau diisi: <code>n</code> benda, <code>v</code> kerja, <code>a</code> sifat, <code>r</code> keterangan, <code>c</code> lainnya, <code>p</code> frasa, <code>s</code> kalimat.</p>
+      <textarea id="imp" placeholder="apple;apel;n&#10;I like apples.;Saya suka apel.;s"></textarea>
+      <div class="row">
+        <label class="btn" style="text-align:center">📁 Pilih file .txt / .csv<input type="file" id="file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+        <button class="main" id="doimp">Impor</button>
+      </div>
+      <div class="row"><button id="clr">Hapus semua hasil impor</button></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </details>
+</div>
+
+<script>
+const TY={n:"Kata benda",v:"Kata kerja",a:"Kata sifat",r:"Kata keterangan",c:"Kata lain",p:"Frasa",s:"Kalimat"};
+const RAW=`book|buku|n
+water|air|n
+house|rumah|n
+friend|teman|n
+school|sekolah|n
+food|makanan|n
+family|keluarga|n
+city|kota|n
+car|mobil|n
+time|waktu|n
+day|hari|n
+night|malam|n
+money|uang|n
+door|pintu|n
+window|jendela|n
+table|meja|n
+chair|kursi|n
+tree|pohon|n
+sun|matahari|n
+moon|bulan|n
+rain|hujan|n
+river|sungai|n
+sea|laut|n
+mountain|gunung|n
+road|jalan|n
+market|pasar|n
+teacher|guru|n
+student|murid|n
+doctor|dokter|n
+kitchen|dapur|n
+bed|tempat tidur|n
+morning|pagi|n
+breakfast|sarapan|n
+dream|mimpi|n
+problem|masalah|n
+answer|jawaban|n
+question|pertanyaan|n
+eat|makan|v
+drink|minum|v
+sleep|tidur|v
+walk|berjalan|v
+run|berlari|v
+read|membaca|v
+write|menulis|v
+speak|berbicara|v
+listen|mendengarkan|v
+learn|belajar|v
+teach|mengajar|v
+buy|membeli|v
+sell|menjual|v
+open|membuka|v
+close|menutup|v
+give|memberi|v
+take|mengambil|v
+help|membantu|v
+love|mencintai|v
+need|membutuhkan|v
+know|mengetahui|v
+think|berpikir|v
+understand|mengerti|v
+wait|menunggu|v
+come|datang|v
+go|pergi|v
+play|bermain|v
+cook|memasak|v
+swim|berenang|v
+sing|menyanyi|v
+visit|mengunjungi|v
+forget|melupakan|v
+remember|mengingat|v
+try|mencoba|v
+start|memulai|v
+finish|menyelesaikan|v
+big|besar|a
+small|kecil|a
+good|baik|a
+bad|buruk|a
+happy|bahagia|a
+sad|sedih|a
+hot|panas|a
+cold|dingin|a
+new|baru|a
+old|tua|a
+fast|cepat|a
+slow|lambat|a
+easy|mudah|a
+difficult|sulit|a
+beautiful|cantik|a
+tall|tinggi|a
+short|pendek|a
+clean|bersih|a
+dirty|kotor|a
+expensive|mahal|a
+cheap|murah|a
+hungry|lapar|a
+tired|lelah|a
+busy|sibuk|a
+strong|kuat|a
+always|selalu|r
+never|tidak pernah|r
+often|sering|r
+sometimes|kadang-kadang|r
+slowly|perlahan-lahan|r
+today|hari ini|r
+tomorrow|besok|r
+yesterday|kemarin|r
+now|sekarang|r
+here|di sini|r
+there|di sana|r
+very|sangat|r
+and|dan|c
+but|tetapi|c
+because|karena|c
+with|dengan|c
+without|tanpa|c
+behind|di belakang|c
+between|di antara|c
+good morning|selamat pagi|p
+thank you|terima kasih|p
+you are welcome|sama-sama|p
+excuse me|permisi|p
+see you later|sampai jumpa nanti|p
+how are you|apa kabar|p
+I drink water every morning.|Saya minum air setiap pagi.|s
+She reads a book in the library.|Dia membaca buku di perpustakaan.|s
+We are going to the market today.|Kami pergi ke pasar hari ini.|s
+My father works in a big hospital.|Ayah saya bekerja di rumah sakit besar.|s
+Can you help me, please?|Bisakah kamu membantu saya, tolong?|s
+Where is the nearest bank?|Di mana bank terdekat?|s
+I do not understand this question.|Saya tidak mengerti pertanyaan ini.|s
+The weather is very hot today.|Cuaca sangat panas hari ini.|s
+He always goes to school by bike.|Dia selalu pergi ke sekolah naik sepeda.|s
+They are playing football in the field.|Mereka sedang bermain sepak bola di lapangan.|s
+I want to learn English every day.|Saya ingin belajar bahasa Inggris setiap hari.|s
+My mother cooks delicious food.|Ibu saya memasak makanan yang lezat.|s
+What time does the movie start?|Pukul berapa filmnya mulai?|s
+Please open the window.|Tolong buka jendelanya.|s
+I have two brothers and one sister.|Saya punya dua saudara laki-laki dan satu saudara perempuan.|s
+Last night I slept very well.|Tadi malam saya tidur nyenyak.|s
+She is taller than her brother.|Dia lebih tinggi daripada saudara laki-lakinya.|s
+I will visit my grandmother tomorrow.|Saya akan mengunjungi nenek saya besok.|s
+The children are singing a happy song.|Anak-anak sedang menyanyikan lagu yang riang.|s
+How much does this shirt cost?|Berapa harga baju ini?|s
+I left my phone at home.|Saya meninggalkan ponsel saya di rumah.|s
+It is raining, so take an umbrella.|Sedang hujan, jadi bawalah payung.|s
+Learning a new language takes time and patience.|Belajar bahasa baru membutuhkan waktu dan kesabaran.|s
+If you practice every day, you will improve quickly.|Jika kamu berlatih setiap hari, kamu akan cepat membaik.|s
+I have been living in this city for five years.|Saya sudah tinggal di kota ini selama lima tahun.|s
+My best friend gave me a beautiful gift on my birthday.|Sahabat saya memberi saya hadiah yang indah pada hari ulang tahun saya.|s
+Although he was tired, he finished his homework.|Meskipun lelah, dia menyelesaikan pekerjaan rumahnya.|s
+Could you tell me how to get to the train station?|Bisakah kamu memberi tahu saya cara menuju stasiun kereta?|s
+mother|ibu|n
+father|ayah|n
+brother|saudara laki-laki|n
+sister|saudara perempuan|n
+grandmother|nenek|n
+grandfather|kakek|n
+child|anak|n
+baby|bayi|n
+neighbor|tetangga|n
+head|kepala|n
+hand|tangan|n
+foot|kaki|n
+eye|mata|n
+ear|telinga|n
+mouth|mulut|n
+nose|hidung|n
+hair|rambut|n
+rice|nasi|n
+bread|roti|n
+egg|telur|n
+milk|susu|n
+fish|ikan|n
+chicken|ayam|n
+fruit|buah|n
+apple|apel|n
+banana|pisang|n
+coffee|kopi|n
+tea|teh|n
+sugar|gula|n
+salt|garam|n
+cat|kucing|n
+dog|anjing|n
+bird|burung|n
+horse|kuda|n
+cow|sapi|n
+hospital|rumah sakit|n
+library|perpustakaan|n
+airport|bandara|n
+station|stasiun|n
+office|kantor|n
+beach|pantai|n
+village|desa|n
+wash|mencuci|v
+wear|memakai|v
+sit|duduk|v
+stand|berdiri|v
+laugh|tertawa|v
+cry|menangis|v
+call|menelepon|v
+send|mengirim|v
+build|membangun|v
+drive|mengemudi|v
+travel|bepergian|v
+ask|bertanya|v
+wake up|bangun tidur|v
+red|merah|a
+blue|biru|a
+green|hijau|a
+yellow|kuning|a
+black|hitam|a
+white|putih|a
+young|muda|a
+rich|kaya|a
+poor|miskin|a
+dark|gelap|a
+bright|terang|a
+heavy|berat|a
+quiet|tenang|a
+angry|marah|a
+afraid|takut|a
+healthy|sehat|a
+sick|sakit|a
+one|satu|c
+two|dua|c
+three|tiga|c
+four|empat|c
+five|lima|c
+six|enam|c
+seven|tujuh|c
+eight|delapan|c
+nine|sembilan|c
+ten|sepuluh|c
+good night|selamat malam|p
+nice to meet you|senang bertemu denganmu|p
+what is your name|siapa namamu|p
+I do not know|saya tidak tahu|p
+of course|tentu saja|p
+take care|jaga diri baik-baik|p
+happy birthday|selamat ulang tahun|p
+My name is Budi.|Nama saya Budi.|s
+I live in Makassar.|Saya tinggal di Makassar.|s
+This is my house.|Ini rumah saya.|s
+The cat is sleeping on the bed.|Kucing itu sedang tidur di tempat tidur.|s
+I like to drink coffee in the morning.|Saya suka minum kopi di pagi hari.|s
+Do you speak English?|Apakah kamu berbicara bahasa Inggris?|s
+Please speak more slowly.|Tolong berbicara lebih pelan.|s
+I am learning English because I want to travel.|Saya belajar bahasa Inggris karena saya ingin bepergian.|s
+The bus arrives at eight in the morning.|Bus tiba pukul delapan pagi.|s
+She wears a red dress.|Dia memakai gaun merah.|s
+My brother is a very good cook.|Saudara laki-laki saya adalah juru masak yang sangat baik.|s
+We eat rice and fish for lunch.|Kami makan nasi dan ikan saat makan siang.|s
+There are many birds in the tree.|Ada banyak burung di pohon itu.|s
+I need to wash my hands before eating.|Saya perlu mencuci tangan sebelum makan.|s
+He is afraid of dogs.|Dia takut pada anjing.|s
+The hospital is next to the school.|Rumah sakit itu berada di sebelah sekolah.|s
+After work, I go home and rest.|Setelah bekerja, saya pulang dan beristirahat.|s
+It is important to sleep eight hours every night.|Penting untuk tidur delapan jam setiap malam.|s`;
+const BASE=RAW.split("\n").map(l=>{const p=l.split("|");return{en:p[0],id:p[1],t:p[2]}});
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=store.get("kk_custom",[]);
+let st=store.get("kk_stats",{sc:0,best:0});
+let streak=0,mode="all",queue=[],cur=null,hint=0,state="ask",usedHint=false;
+let dir=store.get("kk_dir","guess");if(dir!=="copy")dir="guess";
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let dy=Object.assign({date:"",done:0,goal:20,streak:0,last:"",reached:false},store.get("kk_day",{}));
+function rollDay(){const n=new Date(),t=fmt(n);if(dy.date!==t){dy.date=t;dy.done=0;dy.reached=false}
+  const y=new Date(n);y.setDate(y.getDate()-1);if(dy.last&&dy.last!==t&&dy.last!==fmt(y))dy.streak=0;store.set("kk_day",dy)}
+function tick(){rollDay();dy.done++;let m="";if(!dy.reached&&dy.done>=dy.goal){dy.reached=true;dy.streak++;dy.last=dy.date;m=" 🎉 Target harian tercapai! 🔥 "+dy.streak+" hari beruntun"}store.set("kk_day",dy);return m}
+function renderDaily(){const p=Math.min(100,Math.round(dy.done/dy.goal*100));
+  $("dtx").textContent=(dy.reached?"🎉 ":"🎯 ")+"Hari ini: "+dy.done+"/"+dy.goal;$("dst").textContent="🔥 "+dy.streak+" hari";$("bar").style.width=p+"%";$("goal").value=String(dy.goal);
+  let r;if(dy.reached)r="Mantap! Target hari ini selesai. Lanjut terus kalau mau.";
+  else if(dy.done===0)r="⏰ Kamu belum belajar hari ini. Yuk mulai!"+(dy.streak?" Selesaikan target agar rentetan "+dy.streak+" harimu tidak putus.":"");
+  else r="Tinggal "+(dy.goal-dy.done)+" lagi untuk mencapai target hari ini."+(dy.streak?" Jaga rentetan "+dy.streak+" harimu!":"");
+  $("rm").textContent=r}
+$("goal").onchange=e=>{dy.goal=+e.target.value;store.set("kk_day",dy);renderDaily()};
+
+const all=()=>BASE.concat(custom);
+const isS=e=>e.t==="s";
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function head(){rollDay();renderDaily();$("sc").textContent=st.sc;$("sk").textContent=streak;$("bs").textContent=st.best;
+  $("cnt").textContent=all().length+" entri"+(custom.length?" ("+custom.length+" impor)":"")}
+function pool(){return all().filter(e=>mode==="all"||(mode==="s")===isS(e))}
+function next(n){
+  if(!queue.length)queue=shuffle(pool().slice());
+  cur=queue.pop();hint=0;usedHint=false;state="ask";
+  const cp=dir==="copy";
+  $("bd").textContent=TY[cur.t]||"Kata";
+  $("lb").textContent=cp?"Ketik ulang kata/kalimat ini:":"Ketik dalam bahasa Inggris:";
+  $("mn").textContent=cp?cur.en:cur.id;
+  $("sb").style.display=cp?"block":"none";$("sb").textContent="Artinya: "+cur.id;
+  $("hint").style.display=cp?"none":"";
+  $("in").value="";$("in").disabled=false;$("pt").textContent=cp?"":pattern();
+  $("fb").className="fb";if(n)fb(n.ok,n.t);$("go").textContent="Kirim";$("in").focus();
+}
+function pattern(){let i=0;return cur.en.split("").map(c=>{if(c===" ")return" ";if(/[A-Za-z]/.test(c)){const r=i<hint?c:"_";i++;return r}return c}).join(" ")}
+function fb(ok,t){const f=$("fb");f.className="fb "+(ok?"ok":"er");f.textContent=t}
+function check(){
+  const v=$("in").value;if(!v.trim()||state!=="ask")return;
+  if(norm(v)===norm(cur.en)){
+    const pts=usedHint?5:10;st.sc+=pts;streak++;if(streak>st.best)st.best=streak;store.set("kk_stats",st);
+    const m=tick();head();next({ok:true,t:"✅ Benar! +"+pts+" — "+cur.en+" = "+cur.id+m});
+  }else{
+    streak=0;head();fb(false,"❌ Belum tepat, coba lagi.");
+    const c=$("in");c.classList.remove("sh");void c.offsetWidth;c.classList.add("sh");
+  }
+}
+$("go").onclick=check;
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();check()}});
+$("hint").onclick=()=>{if(state!=="ask")return;const n=cur.en.replace(/[^A-Za-z]/g,"").length;if(hint<n)hint++;usedHint=true;$("pt").textContent=pattern()};
+$("skip").onclick=()=>{const a=cur;streak=0;head();next({ok:false,t:"⏭️ Dilewati. Jawaban sebelumnya: "+a.en+" = "+a.id})};
+$("say").onclick=()=>{try{const u=new SpeechSynthesisUtterance(cur.en);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;queue=[];
+  [...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));next()};
+
+function guess(en){return(en.trim().split(/\s+/).length>=4||/[.?!]$/.test(en.trim()))?"s":(en.trim().includes(" ")?"p":"c")}
+function doImport(text){
+  const have=new Set(all().map(e=>e.en.toLowerCase()));let add=0,dup=0,bad=0;
+  text.split(/\r?\n/).forEach(line=>{
+    if(!line.trim())return;
+    const p=line.split(/[;|\t]/).map(x=>x.trim());
+    if(p.length<2||!p[0]||!p[1]){bad++;return}
+    const k=p[0].toLowerCase();if(have.has(k)){dup++;return}
+    let t=(p[2]||"").toLowerCase();if(!TY[t])t=guess(p[0]);
+    custom.push({en:p[0],id:p[1],t});have.add(k);add++;
+  });
+  store.set("kk_custom",custom);queue=[];head();
+  $("msg").textContent="Selesai: "+add+" ditambahkan, "+dup+" sudah ada, "+bad+" baris dilewati.";
+  if(add)next();
+}
+$("doimp").onclick=()=>{doImport($("imp").value);$("imp").value=""};
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>doImport(String(r.result).replace(/^\uFEFF/,""));r.readAsText(f);e.target.value=""};
+$("clr").onclick=()=>{if($("clr").dataset.c!=="1"){$("clr").dataset.c="1";$("clr").textContent="Ketuk lagi untuk menghapus";setTimeout(()=>{$("clr").dataset.c="";$("clr").textContent="Hapus semua hasil impor"},3000);return}
+  custom=[];store.set("kk_custom",custom);queue=[];$("clr").dataset.c="";$("clr").textContent="Hapus semua hasil impor";$("msg").textContent="Hasil impor dihapus.";head();next()};
+[...$("dirs").children].forEach(b=>b.classList.toggle("on",b.dataset.d===dir));
+$("dirs").onclick=e=>{const b=e.target.closest("button");if(!b)return;dir=b.dataset.d;store.set("kk_dir",dir);[...$("dirs").children].forEach(x=>x.classList.toggle("on",x===b));queue=[];next()};
+$("in").addEventListener("input",()=>{if(state==="ask"&&norm($("in").value)===norm(cur.en))check()});
+head();next();
+</script>
+</body>
+</html>
